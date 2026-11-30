@@ -40,18 +40,14 @@ Animated PNG and WebP are rejected. GIF, TIFF, HEIC, AVIF, SVG and camera RAW fo
 - **16-bit images and alpha.** Use `encode` with no flags. For supported grayscale, grayscale with alpha, RGB and RGBA inputs, RB8 preserves the decoded 8- or 16-bit samples, including RGB values under fully transparent pixels. For 16-bit and alpha PNGs that support scanline streaming, RB8 selects the v10 stream automatically. Interlaced PNG and other supported formats may use an in-memory import path with a pixel limit.
 - **Large rasters.** Use `--stream` to force v10 for a non-interlaced PNG, including RGB8. The raw streaming commands are also available for callers supplying their own interleaved pixel samples.
 
-On four synthetic grayscale, 16-bit and alpha tests, JPEG XL produced smaller files than RB8 v10 at every tested effort (e7, e9, e10 and e11). Both codecs recovered every sample exactly. [Grayscale, 16-bit and alpha benchmarks](BENCHMARKS.md#grayscale-16-bit-and-alpha-formats)
+The benchmark report covers real RGBA8 assets and four synthetic grayscale, 16-bit and alpha rasters. [RGBA8 benchmark](BENCHMARKS.md#rgba8-archive-size) · [Grayscale, 16-bit and alpha benchmarks](BASELINE.md#grayscale-16-bit-and-alpha-formats)
 
 ## Benchmarks
 
-On a four-photo RGB8 panel with eight workers, RB8 encoded the set in **20.765 s** versus **178.769 s** for lossless JPEG XL effort 10 and produced **2.03% fewer bytes**. JPEG XL e10 decoded faster on the same panel. The table covers JPEG XL efforts 1–11, plus grayscale, 16-bit, alpha and metadata tests. [Full comparison and methodology](BENCHMARKS.md)
+| Workload | Result |
+|---|---|
+| Kodak24, RGB8 | RB8 produced 0.44% fewer bytes than JPEG XL e10 and encoded the set in 72.8 s versus 400.2 s. The full table includes JPEG XL e7, PNG restore times and peak memory. |
+| RGBA8, 32 images | RB8 v10 produced 37.76 MB versus 15.64 MB for JPEG XL e7. The experimental RB8 path produced 20.11 MB. |
+| Streaming RGBA16, 20,000 × 20,000 | RB8 restored 3.2 GB of synthetic samples exactly. Peak working set was 7.24 MiB for encoding and 5.98 MiB for decoding. |
 
-![Encoding and decoding times on four RGB8 photographs](charts/photo-performance.png)
-
-On a separate corpus of 78 photographs, RB8 produced **1.19% fewer bytes** in aggregate than JPEG XL e10 and yielded smaller archives for **62 of 78** images.
-
-![Compressed size differences for Kodak, Tecnick, Wikipedia and the full corpus](charts/corpus-size.png)
-
-The streaming test restored **3.2 GB** of synthetic RGBA16 samples byte for byte. Windows peak process working set was **8.66 MiB during encoding** and **6.74 MiB during decoding**.
-
-![Peak encoder and decoder memory on a 20,000 by 20,000 RGBA16 raster](charts/streaming-memory.png)
+The latest tables describe a development build. The download links above point to the v0.1.0 evaluation release. [Current benchmark tables](BENCHMARKS.md) · [Earlier measurements and charts](BASELINE.md)
