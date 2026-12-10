@@ -1,41 +1,22 @@
-# RB8 benchmark update
+# RB8 0.3.0 benchmark results
 
-The tables report lossless reconstruction on distinct test sets. Timing and memory figures apply to the operation and build described under each table.
+RB8 and libjxl 0.13.0 used the same inputs and a four-worker setting on Windows x64. The measurements were run on the release candidate before the version was set to 0.3.0. Each restored PNG matched the source samples, including RGB under fully transparent pixels.
 
-The Kodak24 and RGBA16 streaming runs used the development build from source revision `17893f0`.
+| Panel | Images | Codec | Archive bytes | Encode (s) | PNG restore (s) | Peak encode (MiB) | Peak restore (MiB) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| RGB8 photographs | 4 | RB8 e3 | 4,811,230 | 20.517 | 1.097 | 214.44 | 14.51 |
+| RGB8 photographs | 4 | JPEG XL e10 | 4,911,095 | 185.751 | 1.524 | 241.44 | 19.58 |
+| RGBA8 cutouts | 12 | RB8 e4 | 25,624,006 | 6.490 | 2.065 | 205.64 | 137.14 |
+| RGBA8 cutouts | 12 | JPEG XL e7 | 24,501,914 | 17.931 | 6.965 | 333.75 | 156.77 |
+| Gray16 depth | 5 | RB8 e4 | 124,676 | 1.415 | 0.435 | 11.68 | 7.69 |
+| Gray16 depth | 5 | JPEG XL e10 | 127,502 | 19.150 | 0.366 | 26.91 | 11.50 |
+| RGB16 | 9 | RB8 e4 | 118,952 | 0.429 | 0.228 | 6.45 | 6.14 |
+| RGB16 | 9 | JPEG XL e10 | 119,612 | 6.407 | 0.304 | 7.18 | 5.79 |
+| RGBA16 | 4 | RB8 e4 | 28,517 | 0.316 | 0.116 | 10.29 | 6.19 |
+| RGBA16 | 4 | JPEG XL e10 | 24,915 | 2.508 | 0.147 | 28.94 | 16.56 |
 
-## Kodak24 RGB8 end-to-end
+RGB8 and RGBA8 ran once per image. Gray16, RGB16 and RGBA16 used three alternating runs per image, and the table sums the per-image medians. Encode and restore times include CLI startup and PNG I/O. Encode and restore memory are process working sets. The table reports the largest peak per dataset for RGB8, RGBA8 and Gray16 and the largest per-image median peak for the 16-bit color panels.
 
-| Codec | Archive bytes | Encode s | PNG restore s | Peak encode MiB | Peak restore MiB | Exact restores |
-|---|---:|---:|---:|---:|---:|---:|
-| RB8 model parallel | 9,911,497 | 72.775 | 2.447 | 67.20 | 9.18 | 24/24 |
-| JPEG XL e7 | 10,131,884 | 21.584 | 3.120 | 39.25 | 16.02 | 24/24 |
-| JPEG XL e10 | 9,955,353 | 400.215 | 3.253 | 73.21 | 15.70 | 24/24 |
+On the RGB8, Gray16 and RGB16 control sets, the RB8 archives are smaller than those produced by JPEG XL e10. On the 12 RGBA8 cutouts, RB8 closes 52.21% of the original size gap to JPEG XL e7. JPEG XL produces smaller archives on the RGBA8 and RGBA16 sets, and restores Gray16 to PNG faster on this dataset.
 
-RB8 produced 2.18% fewer bytes than JPEG XL e7 and 0.44% fewer than e10. Its archives were smaller on 24 and 17 of 24 photographs, respectively.
-
-Windows x64 on an AMD Ryzen 7 250. RB8 used `--model --parallel` with four Rayon workers. JPEG XL used libjxl 0.13.0 in lossless mode with four workers. Both read identical metadata-free RGB8 PPM files and restored RGB8 PNGs. One run per image and codec in rotating order. Times sum the individual CLI runs and include process startup, I/O and the cost of writing the PNG output for restores. Each row reports the maximum process working set for each operation across the 24 images. Decoded PNG samples were compared byte for byte with the source RGB8 pixels outside the timers.
-
-## RGBA8 archive size
-
-| Dataset | Images | Source PNG bytes | RB8 v10 bytes | JPEG XL e7 bytes | Experimental RB8 bytes |
-|---|---:|---:|---:|---:|---:|
-| PNG cutouts | 8 | 3,337,716 | 4,739,135 | 2,033,798 | 2,726,723 |
-| 512 px icons | 8 | 306,094 | 523,964 | 177,894 | 265,932 |
-| Web screenshots | 8 | 21,619,731 | 25,711,074 | 10,780,714 | 13,188,609 |
-| Plant textures | 8 | 4,568,609 | 6,783,930 | 2,650,159 | 3,929,695 |
-| Total | 32 | 29,832,150 | 37,758,103 | 15,642,565 | 20,110,959 |
-
-The 32 images are an independent panel of native RGBA8 files. RB8 v10 and libjxl 0.13.0 e7 encoded metadata-free PNGs generated from the same samples. JPEG XL used lossless mode with invisible RGB samples retained. The source PNG column shows the original files, which may carry metadata. All decoders preserved the complete RGBA raster.
-
-The planar RGBA prototype uses 128-row bands and omits metadata and block checksums. Its archive total was 46.74% below RB8 v10 and 28.57% above JPEG XL e7. The prototype is a research executable with a separate format. Sizes were measured for all three encoders. Comparative encode and decode times for this panel are unavailable.
-
-## Streaming v10
-
-| Input | Raw bytes | Archive bytes | Encode s | Restore s | Peak encode MiB | Peak restore MiB |
-|---|---:|---:|---:|---:|---:|---:|
-| Synthetic RGBA16, 20,000 × 20,000 | 3,200,000,000 | 13,580,313 | 5.516 | 5.125 | 7.24 | 5.98 |
-
-The v10 raw CLI round-tripped the periodic 3.2 GB raster with a matching SHA-256. Times include transfer through pipes and Python-side hashing. Peak working sets cover the encoder and decoder child processes individually. The data pattern is synthetic and repetitive, so archive size and processing times apply to this input only.
-
-[Earlier JPEG XL efforts 1–11, metadata tests and deployment checks](BASELINE.md)
+[Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.3.0) · [Earlier measurements](BASELINE.md)

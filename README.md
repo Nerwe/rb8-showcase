@@ -2,19 +2,19 @@
 
 RB8 compresses static raster images and restores every decoded pixel sample. The photographic mode is tuned for RGB8. The streaming mode handles 8- and 16-bit grayscale, RGB and alpha rasters with bounded codec workspace. Archives can also carry supported EXIF, ICC and XMP metadata.
 
-## [Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.1.0)
+## [Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.3.0)
 
 | Platform | Download | Contents |
 |---|---|---|
-| Windows x64 | [Windows binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.1.0/rb8-windows-x64.zip) | CLI, viewer, DLL and import library |
-| Linux x64 | [Linux binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.1.0/rb8-linux-x64.zip) | Shared library |
+| Windows x64 | [Windows binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.0/rb8-windows-x64.zip) | CLI, viewer, DLL and import library |
+| Linux x64 | [Linux binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.0/rb8-linux-x64.zip) | Shared library |
 
-The binaries come from RB8 revision `0e67c69`. Each archive includes the applicable [RB8 terms](LICENSE) and third-party notices. [SHA-256 checksums](https://github.com/Nerwe/rb8-showcase/releases/download/v0.1.0/SHA256SUMS.txt)
+The binaries come from RB8 revision `db64600`. Each archive includes the applicable [RB8 terms](LICENSE) and third-party notices. [SHA-256 checksums](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.0/SHA256SUMS.txt)
 
 After extracting the Windows package, run the following from PowerShell in the extraction directory.
 
 ```powershell
-.\rb8.exe encode input.png image.rb8
+.\rb8.exe encode input.png image.rb8 -e 3
 .\rb8.exe decode image.rb8 output.png
 .\rb8.exe view image.rb8
 ```
@@ -36,18 +36,12 @@ Animated PNG and WebP are rejected. GIF, TIFF, HEIC, AVIF, SVG and camera RAW fo
 
 ### Bit depth and transparency
 
-- **RGB8 photographs.** Use `--model --parallel` for the benchmarked photographic mode. This mode requires three 8-bit color channels.
-- **16-bit images and alpha.** Use `encode` with no flags. For supported grayscale, grayscale with alpha, RGB and RGBA inputs, RB8 preserves the decoded 8- or 16-bit samples, including RGB values under fully transparent pixels. For 16-bit and alpha PNGs that support scanline streaming, RB8 selects the v10 stream automatically. Interlaced PNG and other supported formats may use an in-memory import path with a pixel limit.
-- **Large rasters.** Use `--stream` to force v10 for a non-interlaced PNG, including RGB8. The raw streaming commands are also available for callers supplying their own interleaved pixel samples.
+- **RGB8 photographs.** Use `-e 3` for the photographic setting in the release benchmarks.
+- **RGBA8 and 16-bit images.** Use `-e 4` to enable the highest compression setting for these inputs. RB8 preserves all samples, including RGB under fully transparent pixels. Interlaced PNG and other supported formats may use an in-memory import path with a pixel limit.
+- **Large rasters.** Use `--stream` for bounded-memory encoding of a non-interlaced PNG. The raw streaming commands also accept tightly packed interleaved samples.
 
-The benchmark report covers real RGBA8 assets and four synthetic grayscale, 16-bit and alpha rasters. [RGBA8 benchmark](BENCHMARKS.md#rgba8-archive-size) · [Grayscale, 16-bit and alpha benchmarks](BASELINE.md#grayscale-16-bit-and-alpha-formats)
+A decoder from this release is required for archives that select one of the new compression modes. The current decoder reads existing RB8 archives.
 
 ## Benchmarks
 
-| Workload | Result |
-|---|---|
-| Kodak24, RGB8 | RB8 produced 0.44% fewer bytes than JPEG XL e10 and encoded the set in 72.8 s versus 400.2 s. The full table includes JPEG XL e7, PNG restore times and peak memory. |
-| RGBA8, 32 images | RB8 v10 produced 37.76 MB versus 15.64 MB for JPEG XL e7. The experimental RB8 path produced 20.11 MB. |
-| Streaming RGBA16, 20,000 × 20,000 | RB8 restored 3.2 GB of synthetic samples exactly. Peak working set was 7.24 MiB for encoding and 5.98 MiB for decoding. |
-
-The latest tables describe a development build. The download links above point to the v0.1.0 evaluation release. [Current benchmark tables](BENCHMARKS.md) · [Earlier measurements and charts](BASELINE.md)
+The release comparison covers RGB8 photographs, RGBA8 cutouts, Gray16 depth maps, and RGB16 and RGBA16 images. The table includes archive size, encoding time, PNG restoration time and peak memory for both codecs. [Full comparison](BENCHMARKS.md)
