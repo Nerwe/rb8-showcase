@@ -2,14 +2,14 @@
 
 RB8 compresses static raster images and restores every decoded pixel sample. The photographic mode is tuned for RGB8. The streaming mode handles 8- and 16-bit grayscale, RGB and alpha rasters with bounded codec workspace. Archives can also carry supported EXIF, ICC and XMP metadata.
 
-## [Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.3.0)
+## [Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.3.1)
 
 | Platform | Download | Contents |
 |---|---|---|
-| Windows x64 | [Windows binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.0/rb8-windows-x64.zip) | CLI, viewer, DLL and import library |
-| Linux x64 | [Linux binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.0/rb8-linux-x64.zip) | Shared library |
+| Windows x64 | [Windows binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.1/rb8-windows-x64.zip) | CLI, viewer, DLL and import library |
+| Linux x64 | [Linux binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.1/rb8-linux-x64.zip) | Shared library |
 
-The binaries come from RB8 revision `db64600`. Each archive includes the applicable [RB8 terms](LICENSE) and third-party notices. [SHA-256 checksums](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.0/SHA256SUMS.txt)
+The binaries come from RB8 revision `c4070cb`. Each archive includes the applicable [RB8 terms](LICENSE) and third-party notices. [SHA-256 checksums](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.1/SHA256SUMS.txt)
 
 After extracting the Windows package, run the following from PowerShell in the extraction directory.
 

@@ -1,6 +1,6 @@
-# RB8 0.3.0 benchmark results
+# RB8 0.3 benchmark results
 
-RB8 and libjxl 0.13.0 used the same inputs and a four-worker setting on Windows x64. The measurements were run on the release candidate before the version was set to 0.3.0. Each restored PNG matched the source samples, including RGB under fully transparent pixels.
+RB8 and libjxl 0.13.0 used the same inputs and a four-worker setting on Windows x64. The measurements were run on the release candidate before the version was set to 0.3.0. RB8 0.3.1 changes C ABI error reporting for invalid headers. It uses the same encoder as 0.3.0. Each restored PNG matched the source samples, including RGB under fully transparent pixels.
 
 | Panel | Images | Codec | Archive bytes | Encode (s) | PNG restore (s) | Peak encode (MiB) | Peak restore (MiB) |
 |---|---:|---|---:|---:|---:|---:|---:|
@@ -19,4 +19,4 @@ RGB8 and RGBA8 ran once per image. Gray16, RGB16 and RGBA16 used three alternati
 
 On the RGB8, Gray16 and RGB16 control sets, the RB8 archives are smaller than those produced by JPEG XL e10. On the 12 RGBA8 cutouts, RB8 closes 52.21% of the original size gap to JPEG XL e7. JPEG XL produces smaller archives on the RGBA8 and RGBA16 sets, and restores Gray16 to PNG faster on this dataset.
 
-[Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.3.0) · [Earlier measurements](BASELINE.md)
+[Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.3.1) · [Earlier measurements](BASELINE.md)
