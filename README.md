@@ -2,14 +2,14 @@
 
 RB8 compresses static raster images and restores every decoded pixel sample. The photographic mode is tuned for RGB8. The streaming mode handles 8- and 16-bit grayscale, RGB and alpha rasters with bounded codec workspace. Archives can also carry supported EXIF, ICC and XMP metadata.
 
-## [Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.3.1)
+## [Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.4.0)
 
 | Platform | Download | Contents |
 |---|---|---|
-| Windows x64 | [Windows binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.1/rb8-windows-x64.zip) | CLI, viewer, DLL and import library |
-| Linux x64 | [Linux binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.1/rb8-linux-x64.zip) | Shared library |
+| Windows x64 | [Windows binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.4.0/rb8-windows-x64.zip) | CLI, viewer, DLL and import library |
+| Linux x64 | [Linux binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.4.0/rb8-linux-x64.zip) | Shared library |
 
-The binaries come from RB8 revision `c4070cb`. Each archive includes the applicable [RB8 terms](LICENSE) and third-party notices. [SHA-256 checksums](https://github.com/Nerwe/rb8-showcase/releases/download/v0.3.1/SHA256SUMS.txt)
+The binaries come from RB8 revision `d0d2712`. Each ZIP contains the binaries, a quick start and a single LICENSE file with the [evaluation terms](LICENSE) and third-party notices. [SHA-256 checksums](https://github.com/Nerwe/rb8-showcase/releases/download/v0.4.0/SHA256SUMS.txt)
 
 After extracting the Windows package, run the following from PowerShell in the extraction directory.
 
@@ -40,8 +40,61 @@ Animated PNG and WebP are rejected. GIF, TIFF, HEIC, AVIF, SVG and camera RAW fo
 - **RGBA8 and 16-bit images.** Use `-e 4` to enable the highest compression setting for these inputs. RB8 preserves all samples, including RGB under fully transparent pixels. Interlaced PNG and other supported formats may use an in-memory import path with a pixel limit.
 - **Large rasters.** Use `--stream` for bounded-memory encoding of a non-interlaced PNG. The raw streaming commands also accept tightly packed interleaved samples.
 
-A decoder from this release is required for archives that select one of the new compression modes. The current decoder reads existing RB8 archives.
+### What's new in 0.4.0
+
+RGB8 compression now uses a cumulative search. Each effort keeps the smallest complete file found so far.
+
+| Effort | RGB8 behavior |
+|---|---|
+| `-e 1` | Fast encoding, the default |
+| `-e 2` | Adds guided prediction |
+| `-e 3` | Also checks a color grid and a palette when applicable |
+| `-e 4` | Also checks filtered bit planes |
+
+**Compatibility.** Install the updated decoder before encoding new archives. RB8 0.4.0 reads prior archives. Older decoders cannot open new RGB8 frame types 18 and 19. The C ABI remains at version 1.
 
 ## Benchmarks
 
-The release comparison covers RGB8 photographs, RGBA8 cutouts, Gray16 depth maps, and RGB16 and RGBA16 images. The table includes archive size, encoding time, PNG restoration time and peak memory for both codecs. [Full comparison](BENCHMARKS.md)
+### RGB8 in memory
+
+The five-image comparison covers two photographs, a game screenshot and two textures. All decoded pixel bytes matched the inputs. Times are totals in seconds. Memory is the peak process working set. RB8 used a four-worker limit and JPEG XL used three pool workers plus the calling thread.
+
+| Setting | Bytes | Encode (s) | Decode (s) | Encode peak (MiB) | Decode peak (MiB) |
+|---|---:|---:|---:|---:|---:|
+| RB8 e3 | 3,576,190 | 0.7809 | 0.5505 | 22.08 | 9.62 |
+| JPEG XL e7 | 3,851,625 | 2.8454 | 0.4744 | 68.17 | 16.65 |
+| JPEG XL e8 | 3,833,134 | 5.6606 | 0.4340 | 67.77 | 16.73 |
+| JPEG XL e9 | 3,834,065 | 12.6503 | 0.4699 | 70.06 | 16.62 |
+| JPEG XL e10 | 3,739,709 | 146.3139 | 0.5667 | 205.07 | 16.88 |
+
+RB8 e3 used 4.37% fewer bytes than JPEG XL e10 in total and produced smaller files on four of the five inputs. JPEG XL e7 through e9 decoded faster at these settings. One run per input makes small timing differences uncertain. [All effort levels, worker settings and the separate 32-image panel](BENCHMARKS.md#rgb8-effort-comparison)
+
+### RGBA8 during development
+
+The earlier RGBA8 tests verified exact recovery, including RGB under transparent pixels. The texture and PNGImg subsets are part of the 630-image comparison. The full PNGImg row adds 34 images from the same collection. Against the previous development build, 449 of the 664 archives shrank and 215 kept the same size. Archives with sparse frequency tables, regional prediction or sphere prediction require a current decoder.
+
+| RGBA8 dataset | Images | RB8 e4 bytes | JPEG XL e7 bytes | RB8 size change vs e7 | RB8 wins |
+|---|---:|---:|---:|---:|---:|
+| Timed sample | 130 | 63,581,393 | 64,310,544 | -1.13% | 30 |
+| Additional sample | 500 | 171,158,869 | 165,933,354 | +3.15% | 94 |
+| Combined | 630 | 234,740,262 | 230,243,898 | +1.95% | 124 |
+| PNGImg subset | 126 | 111,068,830 | 108,167,308 | +2.68% | 18 |
+| Remaining eligible PNGImg | 34 | 25,441,543 | 24,754,949 | +2.77% | 3 |
+| All eligible PNGImg | 160 | 136,510,373 | 132,922,257 | +2.70% | 21 |
+| Textures | 278 | 74,204,384 | 73,356,961 | +1.16% | 47 |
+| Normal maps within textures | 53 | 8,192,394 | 8,536,950 | -4.04% | 11 |
+
+Excluding the largest cutout from the timed sample leaves 129 files. The RB8 total differs from JPEG XL e7 by -8,151 bytes (-0.018%). The 630-image comparison includes more textures, screenshots and icons.
+
+### CLI performance on the 130 timed images
+
+| Codec | Encode (s) | Restore PNG (s) | Peak encode (MiB) | Peak restore (MiB) |
+|---|---:|---:|---:|---:|
+| RB8 e4 | 14.78 | 6.33 | 109.26 | 126.89 |
+| JPEG XL e7 | 73.75 | 24.00 | 332.41 | 156.66 |
+
+Windows x64, AMD Ryzen 7 250, four workers requested per codec. One alternating round includes process startup and file I/O. Restored RGBA samples matched byte for byte. Peak memory is the largest process working set.
+
+On all 160 PNGImg images, the sum of median in-memory decode times changed from 4.1826 to 4.2697 seconds (+2.08%) across four alternating rounds per build. The report includes JPEG XL e10 sizes for 72 matching images. It also covers Gray16, RGB16, RGBA16 and earlier RGB8 photo benchmarks.
+
+[Full comparison](BENCHMARKS.md#rgba8-development-results) · [PNGImg results](BENCHMARKS.md#pngimg-predictor-results) · [Texture results](BENCHMARKS.md#texture-results-across-both-rgba8-panels)
