@@ -1,6 +1,33 @@
 # RB8 lossless benchmark results
 
-[Evaluation packages for version 0.4.0](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.4.0)
+[Evaluation packages for version 0.5.0](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.5.0)
+
+## Gray8 photographs and textures
+
+The final test used 24 previously unseen 512 × 512 photographs from [BOSSBase 1.01](https://dde.binghamton.edu/download/ImageDB/BOSSbase_1.01.zip) and 12 previously unseen 576 × 576 texture patches from distinct [Kylberg v1](https://kylberg.org/kylberg-texture-dataset-v-1-0/) classes. An earlier 36-file sample informed model design and is excluded. The test measures generalization to new files from known collections. [Image names, SHA-256 digests and per-file results](gray8-results.csv)
+
+| Profile | Trials per file | Bytes | Encode ms | Decode ms | Encode MiB | Decode MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| RB8 e4 | 3 | 4,530,804 | 98.827 | 139.126 | 6.625 | 5.734 |
+| RB8 e3 | 3 | 9,171,886 | 53.423 | 20.430 | 6.773 | 6.004 |
+| JPEG XL e5 | 3 | 4,736,101 | 2,186.412 | 469.626 | 25.734 | 11.227 |
+| JPEG XL e7 | 1 | 4,692,660 | 4,679.263 | 512.513 | 25.316 | 11.312 |
+| JPEG XL e10 | 1 | 4,553,548 | 111,980.385 | 597.665 | 32.117 | 11.605 |
+
+RB8 e4 produced 23 smaller files than JPEG XL e10. On those same 23 inputs it also encoded and decoded faster and had lower peak working sets in both directions than JPEG XL e5. The photo total was 3,253 bytes larger than e10 (+0.12%). The texture total was 25,997 bytes smaller (-1.39%).
+
+### Test conditions
+
+- Windows x64, Ryzen 7 250, four workers configured, RB8 0.5.0 development build and libjxl 0.13.0 in lossless mode. All decoded samples matched the original Gray8 pixels. Metadata was excluded.
+- Each direction used one in-memory call in a fresh process. Times include codec setup and exclude process launch, file I/O and caller buffer allocation. Totals sum per-image median times. Peaks are the largest process working sets, including caller buffers. JPEG XL e7 and e10 were measured once per input to compare sizes. Their times are single-run observations.
+- Against the preceding development model, RB8 e4 reduced total bytes by 3.36% but took 5.5% longer to encode and 2.5% longer to decode. A second five-run comparison measured 3.2% and 1.5% longer times. Peak memory changes varied in direction.
+- In 20,000 paired bootstrap resamples within each group, the central 95% of size changes relative to e10 ranged from -0.39% to +0.68% on photos and from -1.87% to -0.88% on textures. These results do not establish a general photo advantage.
+
+### Release verification
+
+The Windows and Linux x64 release libraries each reproduced all 175 Gray8 reference archives byte for byte at effort 4. Every decoded pixel matched. The Windows CLI also matched the reference files. In a separate test, the two libraries produced identical archives and decoded each other's output for 64 cases across eight sample layouts, two input patterns and four efforts. The release workflow passed both C ABI tests and five minutes of decoder fuzzing under AddressSanitizer. The 175 Gray8 files include the 36 held-out files and 139 development or previously evaluated files. Linux verification used WSL on x64.
+
+The following sections retain measurements from earlier versions.
 
 ## RGB8 effort comparison
 
@@ -470,4 +497,4 @@ Four further inputs per group were previously selected by hashed filename. These
 
 Of the 28 archives, 22 shrink, 6 keep the same size and 0 grow.
 
-[Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.4.0) · [Published 0.3.1 results, including RGB8](https://github.com/Nerwe/rb8-showcase/blob/v0.3.1/BENCHMARKS.md) · [Earlier measurements](BASELINE.md)
+[Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.5.0) · [Published 0.3.1 results, including RGB8](https://github.com/Nerwe/rb8-showcase/blob/v0.3.1/BENCHMARKS.md) · [Earlier measurements](BASELINE.md)

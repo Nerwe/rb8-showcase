@@ -2,14 +2,14 @@
 
 RB8 compresses static raster images and restores every decoded pixel sample. The photographic mode is tuned for RGB8. The streaming mode handles 8- and 16-bit grayscale, RGB and alpha rasters with bounded codec workspace. Archives can also carry supported EXIF, ICC and XMP metadata.
 
-## [Evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.4.0)
+## [RB8 0.5.0 evaluation binaries](https://github.com/Nerwe/rb8-showcase/releases/tag/v0.5.0)
 
 | Platform | Download | Contents |
 |---|---|---|
-| Windows x64 | [Windows binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.4.0/rb8-windows-x64.zip) | CLI, viewer, DLL and import library |
-| Linux x64 | [Linux binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.4.0/rb8-linux-x64.zip) | Shared library |
+| Windows x64 | [Windows binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.5.0/rb8-windows-x64.zip) | CLI, viewer, DLL and import library |
+| Linux x64 | [Linux binary package](https://github.com/Nerwe/rb8-showcase/releases/download/v0.5.0/rb8-linux-x64.zip) | Shared library |
 
-The binaries come from RB8 revision `d0d2712`. Each ZIP contains the binaries, a quick start and a single LICENSE file with the [evaluation terms](LICENSE) and third-party notices. [SHA-256 checksums](https://github.com/Nerwe/rb8-showcase/releases/download/v0.4.0/SHA256SUMS.txt)
+The binaries come from RB8 revision `c7fd2f4`. Each ZIP contains the binaries, the C header, a quick start and a single LICENSE file with the [evaluation terms](LICENSE) and third-party notices. [SHA-256 checksums](https://github.com/Nerwe/rb8-showcase/releases/download/v0.5.0/SHA256SUMS.txt)
 
 After extracting the Windows package, run the following from PowerShell in the extraction directory.
 
@@ -36,26 +36,34 @@ Animated PNG and WebP are rejected. GIF, TIFF, HEIC, AVIF, SVG and camera RAW fo
 
 ### Bit depth and transparency
 
-- **RGB8 photographs.** Use `-e 3` for the photographic setting in the release benchmarks.
+- **RGB8 photographs.** Use `-e 3` for photographic inputs. Add `--trace` to see which encoder was selected.
+- **Gray8.** Use `-e 4` for eligible photographs and textures. Efforts 2–4 can also compact label maps and binary scans.
 - **RGBA8 and 16-bit images.** Use `-e 4` to enable the highest compression setting for these inputs. RB8 preserves all samples, including RGB under fully transparent pixels. Interlaced PNG and other supported formats may use an in-memory import path with a pixel limit.
 - **Large rasters.** Use `--stream` for bounded-memory encoding of a non-interlaced PNG. The raw streaming commands also accept tightly packed interleaved samples.
 
-### What's new in 0.4.0
+### What's new in 0.5.0
 
-RGB8 compression now uses a cumulative search. Each effort keeps the smallest complete file found so far.
+- Gray8 tone prediction uses recent prediction errors and can pack sparse intensity levels into consecutive ranks. The model applies to eligible images from 4,096 to 655,360 pixels. Larger images use the block path.
+- Updated RGB8 predictor selection and decoding, compact RGBA8 icons and fitted Gray16 prediction.
+- The new C function `rb8_encode_effort` accepts a numeric effort from 1 to 4. Link the matching library and include `rb8.h`. The ABI version remains 1.
 
-| Effort | RGB8 behavior |
-|---|---|
-| `-e 1` | Fast encoding, the default |
-| `-e 2` | Adds guided prediction |
-| `-e 3` | Also checks a color grid and a palette when applicable |
-| `-e 4` | Also checks filtered bit planes |
-
-**Compatibility.** Install the updated decoder before encoding new archives. RB8 0.4.0 reads prior archives. Older decoders cannot open new RGB8 frame types 18 and 19. The C ABI remains at version 1.
+**Breaking changes.** Keep your originals and the matching old decoder. RB8 0.5.0 rejects RGB8 IDs 2, 4 and 6–9, prototype W16 and experimental v22 modes 0 and 1. Update readers before writing Gray8 v20/v22, RGBA8 v21 or fitted Gray16 v14. Use numeric efforts instead of the retired named RGB8 options.
 
 ## Benchmarks
 
-### RGB8 in memory
+### Gray8 photographs and textures
+
+On 36 held-out files, RB8 e4 used **22,744 fewer bytes** than JPEG XL e10. The saving came from textures. JPEG XL e10 had the smaller photo total.
+
+| Dataset | Files | RB8 e4 bytes | JPEG XL e10 bytes | RB8 change | Smaller files |
+|---|---:|---:|---:|---:|---:|
+| BOSSBase photographs | 24 | 2,683,108 | 2,679,855 | +0.12% | 12 |
+| Kylberg textures | 12 | 1,847,696 | 1,873,693 | -1.39% | 11 |
+| **Total** | **36** | **4,530,804** | **4,553,548** | **-0.50%** | **23** |
+
+With four workers per codec on Windows, RB8 e4 took 98.83 ms to encode and 139.13 ms to decode the set. JPEG XL e5 took 2,186.41 ms and 469.63 ms. These are in-memory measurements of the development build used for the 0.5.0 comparison. The samples come from two known collections and cover Gray8 only. [Test conditions, memory and limitations](BENCHMARKS.md#gray8-photographs-and-textures) · [Per-image measurements](gray8-results.csv)
+
+### Earlier RGB8 results from 0.4.0
 
 The five-image comparison covers two photographs, a game screenshot and two textures. All decoded pixel bytes matched the inputs. Times are totals in seconds. Memory is the peak process working set. RB8 used a four-worker limit and JPEG XL used three pool workers plus the calling thread.
 
