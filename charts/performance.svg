@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="438" viewBox="0 0 1000 438" font-family="Segoe UI,Arial,sans-serif"><title>Lossless performance</title><desc>74 images   /   4 workers   /   Lower is better in every row</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="438" viewBox="0 0 1000 438" font-family="Segoe UI,Arial,sans-serif"><title>Lossless performance · 0.7.0</title><desc>74 images   /   4 workers   /   Lower is better in every row</desc>
 <rect x="0" y="0" width="1000.00" height="438" fill="#122039" rx="18"/>
-<text x="36" y="46" font-size="29" font-weight="700" text-anchor="start" fill="#f5f9ff">Lossless performance</text>
+<text x="36" y="46" font-size="29" font-weight="700" text-anchor="start" fill="#f5f9ff">Lossless performance · 0.7.0</text>
 <text x="36" y="78" font-size="18" font-weight="500" text-anchor="start" fill="#b8c9e2">74 images   /   4 workers   /   Lower is better in every row</text>
 <rect x="638" y="31" width="15.00" height="15" fill="#65e5c1" rx="4"/>
 <text x="662" y="45" font-size="20" font-weight="700" text-anchor="start" fill="#65e5c1">RB8 e4</text>
@@ -8,36 +8,36 @@
 <text x="797" y="45" font-size="20" font-weight="700" text-anchor="start" fill="#8eb9ff">JPEG XL e10</text>
 <text x="36" y="136" font-size="21" font-weight="600" text-anchor="start" fill="#f5f9ff">Archive size</text>
 <rect x="218" y="110" width="545.00" height="14" fill="#243655" rx="4"/>
-<rect x="218" y="110" width="526.14" height="14" fill="#65e5c1" rx="4"/>
-<text x="960" y="124" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">2,247,126 B</text>
+<rect x="218" y="110" width="512.04" height="14" fill="#65e5c1" rx="4"/>
+<text x="960" y="124" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">2,186,925 B</text>
 <rect x="218" y="132" width="545.00" height="14" fill="#243655" rx="4"/>
 <rect x="218" y="132" width="545.00" height="14" fill="#8eb9ff" rx="4"/>
 <text x="960" y="146" font-size="19" font-weight="600" text-anchor="end" fill="#8eb9ff">2,327,685 B</text>
 <text x="36" y="200" font-size="21" font-weight="600" text-anchor="start" fill="#f5f9ff">Encode time</text>
 <rect x="218" y="174" width="545.00" height="14" fill="#243655" rx="4"/>
-<rect x="218" y="174" width="79.80" height="14" fill="#65e5c1" rx="4"/>
-<text x="960" y="188" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">53.885 s</text>
+<rect x="218" y="174" width="16.13" height="14" fill="#65e5c1" rx="4"/>
+<text x="960" y="188" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">10.895 s</text>
 <rect x="218" y="196" width="545.00" height="14" fill="#243655" rx="4"/>
 <rect x="218" y="196" width="545.00" height="14" fill="#8eb9ff" rx="4"/>
 <text x="960" y="210" font-size="19" font-weight="600" text-anchor="end" fill="#8eb9ff">368.013 s</text>
 <text x="36" y="264" font-size="21" font-weight="600" text-anchor="start" fill="#f5f9ff">Decode time</text>
 <rect x="218" y="238" width="545.00" height="14" fill="#243655" rx="4"/>
-<rect x="218" y="238" width="545.00" height="14" fill="#65e5c1" rx="4"/>
-<text x="960" y="252" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">5.589 s</text>
+<rect x="218" y="238" width="270.38" height="14" fill="#65e5c1" rx="4"/>
+<text x="960" y="252" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">0.767 s</text>
 <rect x="218" y="260" width="545.00" height="14" fill="#243655" rx="4"/>
-<rect x="218" y="260" width="150.76" height="14" fill="#8eb9ff" rx="4"/>
+<rect x="218" y="260" width="545.00" height="14" fill="#8eb9ff" rx="4"/>
 <text x="960" y="274" font-size="19" font-weight="600" text-anchor="end" fill="#8eb9ff">1.546 s</text>
 <text x="36" y="328" font-size="21" font-weight="600" text-anchor="start" fill="#f5f9ff">Encode peak</text>
 <rect x="218" y="302" width="545.00" height="14" fill="#243655" rx="4"/>
-<rect x="218" y="302" width="69.03" height="14" fill="#65e5c1" rx="4"/>
-<text x="960" y="316" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">122.55 MiB</text>
+<rect x="218" y="302" width="31.56" height="14" fill="#65e5c1" rx="4"/>
+<text x="960" y="316" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">56.02 MiB</text>
 <rect x="218" y="324" width="545.00" height="14" fill="#243655" rx="4"/>
 <rect x="218" y="324" width="545.00" height="14" fill="#8eb9ff" rx="4"/>
 <text x="960" y="338" font-size="19" font-weight="600" text-anchor="end" fill="#8eb9ff">967.48 MiB</text>
 <text x="36" y="392" font-size="21" font-weight="600" text-anchor="start" fill="#f5f9ff">Decode peak</text>
 <rect x="218" y="366" width="545.00" height="14" fill="#243655" rx="4"/>
-<rect x="218" y="366" width="522.53" height="14" fill="#65e5c1" rx="4"/>
-<text x="960" y="380" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">88.38 MiB</text>
+<rect x="218" y="366" width="127.82" height="14" fill="#65e5c1" rx="4"/>
+<text x="960" y="380" font-size="19" font-weight="600" text-anchor="end" fill="#65e5c1">21.62 MiB</text>
 <rect x="218" y="388" width="545.00" height="14" fill="#243655" rx="4"/>
 <rect x="218" y="388" width="545.00" height="14" fill="#8eb9ff" rx="4"/>
 <text x="960" y="402" font-size="19" font-weight="600" text-anchor="end" fill="#8eb9ff">92.18 MiB</text>
